@@ -1,0 +1,790 @@
+web.py
+from flask import Flask,render_template
+
+app = Flask(__name__)
+
+@app.route('/')
+def home():
+    return render_template("home.html")
+
+@app.route('/about/')
+def about():
+    return render_template("about.html")
+
+@app.route('/hire/')
+def hire():
+    return render_template("hiring.html")
+
+if __name__=="__main__":
+    app.run(debug=True)
+
+footwear.html
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <title>Footwear</title>
+        <link rel="stylesheet" href="{{url_for('static',filename='css/footwear.css')}}">
+        <script type="text/JavaScript" src="footwear.js"></script>
+    </head>
+    {%block content%}
+    {%endblock%}
+    <body>
+        <div class="leftside">
+            <div style="padding-top: 30px;padding-left: 120px; font-size: larger;">
+                <p><strong>L O G O</strong></p>
+            </div>
+            <div class="shirt" style="margin-left:85px; margin-top: 60px;">
+                <p style="padding-left: 25px; cursor: pointer;font-size: x-large;padding-top: 10px;">Shirt</p>
+            </div>
+            <div class="dress" style="margin-left:85px;">
+                <p style="padding-left: 25px; cursor: pointer;font-size: x-large;padding-top: 10px;">Dresses</p>
+            </div>
+            <!--<ol class="jeans"> is always visible. To make it toggle 
+            (show/hide) when clicking the arrow, you need a bit of JavaScript.-->
+            <div class="dropbtn" style="padding-left:25px;margin-left:85px; font-size:x-large; padding-top:10px;">Jeans
+                <span class="arrow">
+                    <img src="{{ url_for('static', filename='caret-down-fill.svg') }}" style="cursor:pointer; width:18px;">
+                    <span class="submenu1">Skinny</span>
+                    <span class="submenu2">Relaxed</span>
+                    <span class="submenu3">Bootcut</span>
+                    <span class="submenu4">Straight</span>
+                </span>
+            </div>
+            <div class="jack" style="margin-left:85px;margin-top: 60px;">
+                <p style="padding-left: 25px; cursor: pointer;font-size: x-large;padding-top: 10px;">Jackets</p>
+            </div>
+            <div class="gym" style="margin-left:85px;margin-top: 30px;">
+                <p style="padding-left: 25px; cursor: pointer;font-size: x-large;padding-top: 10px;">Gymwear</p>
+            </div>
+            <div class="bla" style="margin-left:85px;margin-top: 30px;">
+                <p style="padding-left: 25px; cursor: pointer;font-size: x-large;padding-top: 10px;">Blazers</p>
+            </div>
+            <div class="con" style="margin-left:85px;margin-top: 60px;">
+                <p style="padding-left: 20px; cursor: pointer;font-size: x-large;padding-top: 10px;">Contact</p>
+            </div>
+            <div class="new" style="margin-left: 85px;margin-top: 10px;">
+                <p style="padding-left: 20px; cursor: pointer;font-size: x-large;padding-top: 10px;">Newsletter</p>
+            </div>
+            <div class="subscribe" style="margin-left:85px;margin-top: 10px;">
+                <p style="padding-left: 20px; cursor: pointer;font-size: x-large;padding-top: 10px;">Subscribe</p>
+            </div>
+        </div>
+        <div id="rightside">
+            <div id="jeanss">
+                <label style="font-size: larger; padding-left: 30px;">Jeans</label>
+                <label style="padding-left: 743px;">
+                    <img src="{{url_for('static',filename='cart-check-fill.svg')}}">
+                    <img src="{{url_for('static',filename='magnifying-glass-solid-full.svg')}}" style="padding-left: 15px; font-size: larger;color: black;width: 20px;padding-top: 5px;">
+                </label>
+            </div>
+            <div id="container">
+                <img src="{{url_for('static',filename='jeans.jpg')}}" style="width: 870px; height: 550px; margin-top: 25px;">
+                <div class="txt">
+                    <p><strong>New arrivals</strong></p>
+                    <p style="padding-top: 17px;"><strong>COLLECTION 2016</strong></p>
+                </div>
+                <div class="shopnow">
+                    <p>SHOP NOW</p>
+                </div>
+            </div>
+            <p style="color: lightslategray;margin-top: 10px;"><strong>8 Items</strong></p>
+            <div class="container2">
+                <label>
+                    <img src="{{url_for('static',filename='jeans1.jpg')}}" style="width: 200px;height: 220px;margin-top: 10px;">
+                    <br>
+                    <span>Ripped Skinny Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$24.99</strong></span>
+                </label>
+                <br>
+                <label id="megalabel">
+                    <img src="{{url_for('static',filename='jeans2.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Mega Ripped Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$19.99</strong></span>
+                </label>
+                <label id="megalabel2">
+                    <img src="{{url_for('static',filename='jeans3.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Washed Skinny Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$20.50</strong></span>
+                </label>
+                <label id="megalabel3">
+                    <img src="{{url_for('static',filename='jeans4.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Vintage Skinny Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$14.99</strong></span>
+                </label>
+                <br>
+                <!--Continue for the remaining four here tommorrow-->
+                <label id="megalabel4">
+                    <img src="{{url_for('static',filename='jeans5.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Mega Ripped Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$19.99</strong></span>
+                </label>
+                <label id="megalabel5">
+                    <img src="{{url_for('static',filename='jeans6.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Washed Skinny Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$20.50</strong></span>
+                </label>
+                <label id="megalabel6">
+                    <img src="{{url_for('static',filename='jeans7.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Vintage Skinny Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$14.99</strong></span>
+                </label>
+                <label id="megalabel7">
+                    <img src="{{url_for('static',filename='jeans8.jpg')}}" style="width: 200px;height: 220px;">
+                    <br>
+                    <span>Ripped Skinny Jeans</span>
+                    <br>
+                    <span style="color: black;"><strong>$24.99</strong></span>
+                </label>
+            </div>  
+            <div class="container3">
+                <div class="insidecontainer3">
+                    <div id="txt11">
+                        <strong style="font-size: x-large;">Subscribe</strong>
+                    </div>
+                    <div class="txt12">
+                        T0 get spacial offers and VIP treatment:
+                    </div>
+                    <div id="myinput">
+                        <input type="email" name="email" placeholder="Type Your Email Here......" style="width:850px; height: 30px;">
+                    </div>
+                    <div class="mysub122">
+                        <!--padding creates a space between an element and its surrounding internally
+                        while margin create a space between an element and its surrounding externally.-->
+                        <label>Subscribe</label>
+                    </div>
+                </div>
+                <label id="mycon1255">Contact</label>
+                <label class="question12222">Questions? Go ahead</label>
+                <label class="myform1111">
+                    <form action="#" method="post">
+                    <input type="text" name="text" placeholder="Name" required style="width: 280px;height: 30px;">
+                    <br><br>
+                    <input type="email" name="email" placeholder="Email" required style="width: 280px;height: 30px;">
+                    <br><br>
+                    <input type="text" name="text" placeholder="Subject" required style="width: 280px;height: 30px;">
+                    <br><br>
+                    <input type="text" name="text" placeholder="Message" required style="width: 280px;height: 30px;">
+                    <br><br>
+                    <input type="submit" value="Send">
+                </form>
+                </label>
+                <label id="about1255">About</label>
+                <br><br>
+                <label id="myownhome">
+                    <a href="#">home</a>
+                </label>
+                <label class="myaboutus">
+                    <a href="#">About us</a>
+                </label>
+                <label class="myhire">
+                    <a href="#">We're hiring</a>
+                </label>
+                <label class="mysuport">
+                    <a href="#">Support</a>
+                </label>
+                <label id="myfindstore">
+                    <a href="#">Find Store</a>
+                </label>
+                <label id="myship">
+                    <a href="#">Shipment</a>
+                </label>
+                <label class="mypay">
+                    <a href="#">Payment</a>
+                </label>
+                <label id="mygiftcard">
+                    <a href="#">Gift Card</a>
+                </label>
+                <label class="myreturn">
+                    <a href="#">Return</a>
+                </label>
+                <label id="myhelp">
+                    <a href="#">Help</a>
+                </label>
+                <label class="item_store">Store</label>
+                <br><br>
+                <label id="mycompany">
+                    <img src="{{url_for('static',filename='geo-alt-fill.svg')}}">
+                    Company Name
+                </label>
+                <label class="mytelephone">
+                    <img src="{{url_for('static',filename='telephone-fill.svg')}}">
+                    +2348066023002
+                </label>
+                <label id="myenvelope">
+                    <img src="{{url_for('static',filename='envelope-fill.svg')}}">
+                    talentedvitalis@gmail.com
+                </label>
+                <label class="my_we_accept">
+                    <strong>We accept:</strong>
+                </label>
+                <label id="myamex">
+                    <img src="{{url_for('static',filename='boombox-fill.svg')}}">
+                    Amex
+                </label>
+                <label class="mycreditcard">
+                    <img src="{{url_for('static',filename='credit-card-fill.svg')}}">
+                    Credit Card
+                </label>
+                <label id="myfacebook">
+                    <a href="#">
+                        <img src="{{url_for('static',filename='facebook.svg')}}">
+                    </a>
+                </label>
+                <label class="myinstagram">
+                    <a href="#">
+                        <img src="{{url_for('static',filename='instagram.svg')}}">
+                    </a>
+                </label>
+                <label id="mysnapchat">
+                    <a href="#">
+                        <img src="{{url_for('static',filename='snapchat.svg')}}">
+                    </a>
+                </label>
+                <label class="mypinterest">
+                    <a href="#">
+                        <img src="{{url_for('static',filename='pinterest.svg')}}">
+                    </a>
+                </label>
+                <label id="mytwitter">
+                    <a href="#">
+                        <img src="{{url_for('static',filename='twitter.svg')}}">
+                    </a>
+                </label>
+                <label class="mylinedin">
+                    <a href="#">
+                        <img src="{{url_for('static',filename='linkedin.svg')}}">
+                    </a>
+                </label>
+            </div>
+            <div id="myfooter">
+                <label class="myfooterlabel">
+                    <span style="color: #fff;">Powered by <a href="#" style="color: #fff;">w3.css</a></span> 
+                </label>
+            </div>
+        </div>
+    </body>
+</html>
+
+footwear.css
+*{
+    margin: 0;
+    padding: 0;
+}
+body{
+    margin: o;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+.leftside{
+    flex: 0.35;
+    border: 0px solid #EBEBEB;
+    overflow-y: auto;
+}
+#rightside{
+    flex: 1;
+    border: 0px solid #EBEBEB;
+    overflow-y: auto;
+}
+.shirt p{
+    width: 220px;
+    color: #A9A9A9; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.shirt p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.dress p{
+    width: 220px;
+    margin-top: 10px;
+    color: #A9A9A9; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.dress p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.jack p{
+    width: 220px;
+    margin-top: 10px;
+    color: #A9A9A9; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.jack p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.gym p{
+    width: 220px;
+    margin-top: 10px;
+    color: #A9A9A9; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.gym p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.bla p{
+    width: 220px;
+    margin-top: 10px;
+    color: #A9A9A9; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.bla p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.con p{
+    width: 220px;
+    margin-top: 10px;
+    color: black; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.con p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.new p{
+    width: 220px;
+    margin-top: 10px;
+    color: black; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.new p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.subscribe p{
+    width: 220px;
+    margin-top: 10px;
+    color: black; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.subscribe p:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+.dropbtn{
+    width: 220px;
+    margin-top: 10px;
+    color: #A9A9A9; /* ash text by default */
+    transition: color 0.3s ease; /* smooth effect helps in changing to black gently when hovering*/
+}
+.dropbtn:hover{
+    color: black;
+    background-color: #EBEBEB;
+    height: 35px;
+}
+/* hide submenu by default */
+.submenu1{
+    display: none;
+    color: #333;
+    font-size: large;
+}
+.submenu2{
+    display: none;
+    color: green;
+    font-size: large;
+}
+.submenu3{
+    display: none;
+    color: lightgrey;
+    font-size: large;
+}
+.submenu4{
+    display: none;
+    color: burlywood;
+    font-size: large;
+}
+
+/* show submenu only when hovering arrow */
+.arrow:hover .submenu1{
+    display: block;
+    background-color: #A9A9A9;
+}
+.arrow:hover .submenu2{
+    display: block;
+    background-color: white;
+}
+.arrow:hover .submenu3{
+    display: block;
+    background-color: black;
+}
+.arrow:hover .submenu4{
+    display: block;
+    background-color: #ddd;
+}
+#jeanss{
+    margin-top: 40px;
+}
+#container{
+    position: relative;
+    display: inline-block;
+}
+.txt{
+    position: absolute;
+    top: 0;
+    padding-top: 100px;
+    padding-left: 25px;
+    color: white;
+    font-size: x-large;
+}
+.shopnow p{
+    position: absolute;
+    top: 0;
+    margin-top: 200px;
+    margin-left: 27px;
+    color: #fff;
+    font-size: large;
+    background-color: black;
+    width: 180px;
+    height: 30px;
+    text-align: center;
+    padding-top: 10px;
+}
+.shopnow p:hover{
+    cursor: pointer;
+    color: black;
+    background-color: #ddd;
+}
+.container2{
+    position: relative;
+    display: inline-block;
+}
+#megalabel{
+    position: absolute;
+    top: 0;
+    margin-left: 225px;
+    margin-top: 10px;
+}
+#megalabel2{
+    position: absolute;
+    top: 0;
+    margin-left: 450px;
+    margin-top: 10px;
+}
+#megalabel3{
+    position: absolute;
+    top: 0;
+    margin-left: 672px;
+    margin-top: 10px;
+}
+#megalabel4{
+    position: absolute;
+    top: 0;
+    margin-left: 0px;
+    margin-top: 285px;
+}
+#megalabel5{
+    position: absolute;
+    top: 0;
+    margin-left: 225px;
+    margin-top: 285px;
+}
+#megalabel6{
+    position: absolute;
+    top: 0;
+    margin-left: 450px;
+    margin-top: 285px;
+}
+#megalabel7{
+    position: absolute;
+    top: 0;
+    margin-left: 672px;
+    margin-top: 285px;
+}
+.container3{
+    position: relative;
+    display: block;
+    background-color: #f1f1f1;
+    width: 890px;
+    height: 780px;
+    margin-top: 280px;
+    
+}
+.insidecontainer3{
+    position: absolute;
+    background-color: black;
+    width: 890px;
+    height: 300px;
+    margin-top: 0px;
+}
+#txt11{
+    position: absolute;
+    top: 0;
+    color: white;
+    padding-top: 40px;
+    padding-left: 20px;
+}
+.txt12{
+    position: absolute;
+    top: 0;
+    padding-top: 70px;
+    padding-left: 20px;
+    color: white;
+}
+#myinput{
+    
+    padding-left: 20px;
+    position: absolute;
+    top: 0;
+    padding-top: 100px;
+}
+.mysub122 label{
+    margin-left: 20px;
+    position: absolute;
+    top: 0;
+    margin-top: 170px;
+    color:#fff;
+    background-color: red;
+    padding: 10px 30px;
+}
+.mysub122 label:hover{
+    cursor: pointer;
+    background-color: #A9A9A9;
+    color: black;
+}
+#mycon1255{
+    position: absolute;
+    top: 0;
+    margin-top: 370px;
+    margin-left: 120px;
+    font-size: x-large;
+    color: black;
+}
+.question12222{
+    position: absolute;
+    top: 0;
+    margin-top: 410px;
+    margin-left: 120px;
+    font-size: small;
+    color: black;
+}
+.myform1111{
+    position: absolute;
+    top: 0;
+    margin-top: 440px;
+    margin-left: 10px;
+    width: 300px;
+    height: 25px;
+}
+.myform1111 input[type="submit"] {
+    width: 280px;
+    height: 30px;
+    color: #fff;
+    background-color: black;
+    border: none;
+    margin-top: 5px;
+}
+
+.myform1111 input[type="submit"]:hover {
+    cursor: pointer;
+    background-color: #ddd;
+    color: black; /* optional: invert text color */
+}
+#about1255{
+    position: absolute;
+    top: 0;
+    margin-top: 370px;
+    margin-left: 400px;
+    font-size: x-large;
+    color: black;
+}
+#myownhome{
+    position: absolute;
+    top: 0;
+    margin-top: 430px;
+    margin-left: 400px;
+    font-size: large;
+}
+.myaboutus{
+    position: absolute;
+    top: 0;
+    margin-top: 453px;
+    margin-left: 400px;
+    font-size: large;
+}
+.myhire{
+    position: absolute;
+    top: 0;
+    margin-top: 480px;
+    margin-left: 400px;
+    font-size: large;
+}
+.mysuport{
+    position: absolute;
+    top: 0;
+    margin-top: 507px;
+    margin-left: 400px;
+    font-size: large;
+}
+#myfindstore{
+    position: absolute;
+    top: 0;
+    margin-top: 535px;
+    margin-left: 400px;
+    font-size: large;
+}
+#myship{
+    position: absolute;
+    top: 0;
+    margin-top: 559px;
+    margin-left: 400px;
+    font-size: large;
+}
+.mypay{
+    position: absolute;
+    top: 0;
+    margin-top: 585px;
+    margin-left: 400px;
+    font-size: large;
+}
+#mygiftcard{
+    position: absolute;
+    top: 0;
+    margin-top: 612px;
+    margin-left: 400px;
+    font-size: large;
+}
+.myreturn{
+    position: absolute;
+    top: 0;
+    margin-top: 638px;
+    margin-left: 400px;
+    font-size: large;
+}
+#myhelp{
+    position: absolute;
+    top: 0;
+    margin-top: 665px;
+    margin-left: 400px;
+    font-size: large;
+}
+.item_store{
+    position: absolute;
+    top: 0;
+    margin-top: 370px;
+    margin-left: 620px;
+    font-size: x-large;
+    color: black;   
+}
+#mycompany{
+    position: absolute;
+    top: 0;
+    margin-top: 425px;
+    margin-left: 620px;
+    font-size: large;
+    color: black; 
+}
+.mytelephone{
+    position: absolute;
+    top: 0;
+    margin-top: 455px;
+    margin-left: 620px;
+    font-size: large;
+    color: black;
+}
+#myenvelope{
+    position: absolute;
+    top: 0;
+    margin-top: 485px;
+    margin-left: 620px;
+    font-size: large;
+    color: black;
+}
+.my_we_accept{
+    position: absolute;
+    top: 0;
+    margin-top: 520px;
+    margin-left: 620px;
+    font-size: x-large;
+    color: black;
+}
+#myamex{
+    position: absolute;
+    top: 0;
+    margin-top: 560px;
+    margin-left: 620px;
+    font-size: large;
+    color: black;
+}
+.mycreditcard{
+    position: absolute;
+    top: 0;
+    margin-top: 587px;
+    margin-left: 620px;
+    font-size: large;
+    color: black;
+}
+#myfacebook{
+    position: absolute;
+    top: 0;
+    margin-top: 650px;
+    margin-left: 620px;
+}
+.myinstagram{
+    position: absolute;
+    top: 0;
+    margin-top: 650px;
+    margin-left: 639px;
+}
+#mysnapchat{
+    position: absolute;
+    top: 0;
+    margin-top: 650px;
+    margin-left: 659px;
+}
+.mypinterest{
+    position: absolute;
+    top: 0;
+    margin-top: 650px;
+    margin-left: 680px;
+}
+#mytwitter{
+    position: absolute;
+    top: 0;
+    margin-top: 650px;
+    margin-left: 700px;
+}
+.mylinedin{
+    position: absolute;
+    top: 0;
+    margin-top: 650px;
+    margin-left: 720px;
+}
+#myfooter{
+    position: relative;
+    display: block;
+    background-color: black;
+    width: 890px;
+    height: 50px;
+}
+.myfooterlabel{
+    position: absolute;
+    text-align: center;
+    padding-left: 437px;
+    padding-top: 20px;
+}
